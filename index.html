@@ -9,7 +9,7 @@ function auto(){try{var n=navigator,c=n.hardwareConcurrency||4,m=n.deviceMemory,
 window.__pfAuto=auto;var T=['lite','bal','high'],t;
 if(T.indexOf(s.perf)>-1)t=s.perf;else{t=auto();if(s.cap&&T.indexOf(s.cap)>-1&&T.indexOf(s.cap)<T.indexOf(t))t=s.cap}
 if(['purple','blue','green','pink','teal'].indexOf(s.accent)>-1)r.dataset.accent=s.accent;
-r.dataset.perf=t;r.dataset.orbs=s.orbs===false?'off':'on';r.dataset.flame=s.flame===false?'off':'on'})()</script>
+r.dataset.perf=t;r.dataset.orbs=t==='high'?'on':'off'})()</script>
 <title>خططلي — نظّم مذاكرتك بذكاء</title>
 <meta name="claude:search" content="مخطط مذاكرة عربي يقسّم المنهج المتراكم على أيام وجلسات بنظام البومودورو. يمكن تعديل مدة المذاكرة والراحة، تغيير موعد أي مهمة أو نقلها ليوم آخر، إضافة مهمة كبيرة أو تقسيمها، ومؤقت تركيز بملء الشاشة بخلفيات هادئة للعين وأصوات مريحة زي المطر والأمواج، استريك يومي، ألقاب وأوسمة، ورسوم بيانية.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -359,7 +359,6 @@ html[data-perf=high] #gen{animation:pulseGlow 2.4s ease-in-out infinite}
 html[data-perf=high] .timer-ring.run{animation:ringPulse 2.2s ease-in-out infinite}
 html[data-perf=high] .fm-blobs i{animation:drift 32s ease-in-out infinite alternate}
 html[data-perf=high] .fm-blobs i:nth-child(2){animation-duration:41s;animation-direction:alternate-reverse}
-html[data-perf=lite] .flame i{animation:none!important}
 html[data-perf=lite] .flame{filter:none!important}
 html[data-perf=lite] header,html[data-perf=lite] .ov,html[data-perf=lite] .fb,html[data-perf=lite] .fpanel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html[data-perf=lite] .ov{background:rgba(0,0,0,.8)}
@@ -367,7 +366,6 @@ html[data-perf=lite] .card,html[data-perf=lite] .hero,html[data-perf=lite] .box,
 html[data-perf=lite] .hero::before,html[data-perf=lite] .fm-blobs{display:none}
 html[data-perf=lite] .btn:not(.s):not(.d)::after{display:none}
 html[data-perf=lite] .card,html[data-perf=lite] .task,html[data-perf=lite] .btn,html[data-perf=lite] .chip{transition:none}
-html[data-flame=off] .flame i{animation:none!important}
 html[data-orbs=off] .orbs{display:none}
 html.fon .orbs,html.fon #embers{display:none}
 @media(hover:none){.card:hover{border-color:var(--bd);box-shadow:0 4px 24px -12px rgba(26,15,61,.08)}.task:hover{transform:none}}
@@ -509,13 +507,11 @@ main{padding-bottom:24px!important}
     <p class="note" style="margin:0 0 8px">متوقفة افتراضياً للحفاظ على سرعة الموقع. فعّلها فقط لو جهازك قوي — وقد تستهلك جزءاً من المعالج والبطارية.</p>
     <div class="row" id="o-fx"></div>
     <div id="fxl-wrap"><p class="tmr">الكثافة</p><div class="row" id="o-fxl"></div></div>
-    <div class="tgr" style="margin-top:8px"><div><b>التوهّج الملوّن في الخلفية</b><small>بقع ضوء ناعمة خلف الصفحة (ثابتة على الأجهزة المتوسطة)</small></div><button type="button" class="tg" id="t-orbs" role="switch" aria-checked="true" aria-label="التوهّج الملوّن في الخلفية"></button></div>
   </section>
 
   <section class="sg"><h3>⚡ الأداء</h3>
     <p class="tmr" style="margin-top:0">مستوى الأداء</p><div class="row" id="o-perf"></div>
     <p class="note" id="pfNote"></p>
-    <div class="tgr"><div><b>حركة الشعلة 🔥</b><small>إيقافها يجعل الشعلة ثابتة ويخفف الحمل على الجهاز</small></div><button type="button" class="tg" id="t-flame" role="switch" aria-checked="true" aria-label="حركة الشعلة"></button></div>
     <div class="tgr"><div><b>أصوات الإنجاز والمؤقت 🔔</b></div><button class="ib" id="snd" aria-label="الصوت" title="الصوت">🔊</button></div>
   </section>
 
@@ -622,8 +618,8 @@ const EN={
 'مستوى الصوت':'Volume','إعادة المؤقت':'Reset timer','الإعدادات':'Settings','⚙️ الإعدادات':'⚙️ Settings','🎨 المظهر':'🎨 Appearance','الوضع':'Mode','لون الموقع':'Accent color',
 '✨ مؤثرات الخلفية':'✨ Background effects','(اختيارية)':'(optional)',
 'متوقفة افتراضياً للحفاظ على سرعة الموقع. فعّلها فقط لو جهازك قوي — وقد تستهلك جزءاً من المعالج والبطارية.':'Off by default to keep the site fast. Enable it only on a capable device — it may use some CPU and battery.',
-'الكثافة':'Density','التوهّج الملوّن في الخلفية':'Colorful background glow','بقع ضوء ناعمة خلف الصفحة (ثابتة على الأجهزة المتوسطة)':'Soft light blobs behind the page (static on mid-range devices)',
-'⚡ الأداء':'⚡ Performance','مستوى الأداء':'Performance level','حركة الشعلة 🔥':'Flame animation 🔥','إيقافها يجعل الشعلة ثابتة ويخفف الحمل على الجهاز':'Turning it off keeps the flame still and lightens the load','حركة الشعلة':'Flame animation',
+'الكثافة':'Density',
+'⚡ الأداء':'⚡ Performance','مستوى الأداء':'Performance level',
 'أصوات الإنجاز والمؤقت 🔔':'Achievement & timer sounds 🔔','💾 حفظ تقدمك':'💾 Save your progress',
 'تقدمك بيتحفظ تلقائياً على جهازك. لو مسحت بيانات المتصفح أو حذفته، التقدم بيضيع — عشان كده احتفظ بنسخة احتياطية تقدر ترجّعها في أي وقت وعلى أي جهاز.':'Your progress is saved automatically on this device. If you clear browser data or delete the browser, it is lost — so keep a backup you can restore any time, on any device.',
 '📥 حفظ نسخة احتياطية':'📥 Save a backup','📋 نسخ كود التقدم':'📋 Copy progress code','📂 استرجاع من ملف':'📂 Restore from file','🛡️ حماية التخزين':'🛡️ Protect storage','♻️ استرجاع من الكود':'♻️ Restore from code',
@@ -1103,12 +1099,13 @@ document.addEventListener('keydown',e=>{if(!fOn)return;
  resetTimer();refreshHdr();renderRows()})();
 
 /* ============ الإعدادات والأداء والنسخ الاحتياطي ============ */
-const SKEY='khatetli-settings',PDEF={accent:'orange',fx:'none',fxLvl:1,orbs:true,flame:true,perf:'auto',cap:'',lastBk:0,nudged:0};
+const SKEY='khatetli-settings',PDEF={accent:'orange',fx:'none',fxLvl:1,orbs:false,sv:2,perf:'auto',cap:'',lastBk:0,nudged:0};
 let PF=Object.assign({},PDEF);
 try{const r=localStorage.getItem(SKEY);if(r)Object.assign(PF,JSON.parse(r))}catch(e){}
 const saveP=()=>{try{localStorage.setItem(SKEY,JSON.stringify(PF))}catch(e){}};
 const TIERS=['lite','bal','high'],TP={lite:{rain:70,cf:.4,dpr:1,fps:30,fxk:.6},bal:{rain:120,cf:.7,dpr:1.25,fps:30,fxk:1},high:{rain:160,cf:1,dpr:2,fps:60,fxk:1}};
 const ACCL=[['orange','برتقالي','Orange','#ff9a3c','#ff3d00'],['purple','بنفسجي','Purple','#a78bfa','#6d28d9'],['blue','أزرق','Blue','#60a5fa','#1d4ed8'],['green','أخضر','Green','#4ade80','#15803d'],['pink','وردي','Pink','#f472b6','#be185d'],['teal','فيروزي','Teal','#2dd4bf','#0f766e']];
+if(PF.sv!==2){PF.orbs=false;PF.sv=2;saveP()}
 if(!ACCL.some(a=>a[0]===PF.accent))PF.accent='orange';
 if(!['none','embers','stars','snow','fireflies'].includes(PF.fx))PF.fx='none';
 if(!['auto',...TIERS].includes(PF.perf))PF.perf='auto';
@@ -1145,7 +1142,7 @@ let fxRz;addEventListener('resize',()=>{clearTimeout(fxRz);fxRz=setTimeout(()=>{
 
 function applyP(){const r=document.documentElement,t=tierNow(),p=TP[t];
  if(PF.accent==='orange')delete r.dataset.accent;else r.dataset.accent=PF.accent;
- r.dataset.perf=t;r.dataset.orbs=PF.orbs?'on':'off';r.dataset.flame=PF.flame?'on':'off';
+ r.dataset.perf=t;r.dataset.orbs=t==='high'?'on':'off';
  window.__rainMax=p.rain;window.__cfk=p.cf;fxStart()}
 
 /* ---- فحص السلاسة تلقائياً: لو الجهاز بيلاغ على مستوى "عالي" بنخففه لمتوازن ---- */
@@ -1156,7 +1153,7 @@ function perfGuard(){if(PF.perf!=='auto'||RM||tierNow()!=='high')return;
   if(n<120){requestAnimationFrame(tick);return}
   if(sum/n>26){PF.cap='bal';saveP();applyP();paintP();toast(LG('خفّفنا المؤثرات تلقائياً لتبقى السلاسة عالية ⚡','Effects were lightened automatically for smoother performance ⚡'))}};
  requestAnimationFrame(tick)}
-setTimeout(perfGuard,4000);
+setTimeout(perfGuard,4000);setTimeout(perfGuard,20000);
 
 /* ---- لوحة الإعدادات ---- */
 function themeMode(){try{return localStorage.getItem('khatetli-theme')?document.documentElement.dataset.theme:'auto'}catch(e){return'auto'}}
@@ -1174,13 +1171,11 @@ async function askPersist(){try{if(navigator.storage&&navigator.storage.persist)
 function paintP(){
  GRP.forEach(g=>{const cur=String(g.get());$(g.id).querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.k===cur))});
  $('fxl-wrap').hidden=PF.fx==='none';
- $('t-orbs').setAttribute('aria-checked',PF.orbs);$('t-flame').setAttribute('aria-checked',PF.flame);
- const t=tierNow(),D={lite:LG('بدون حركات ثقيلة — الأنسب للأجهزة الضعيفة وتوفير البطارية.','No heavy animations — best for low-end devices and battery life.'),bal:LG('توازن بين الشكل والسرعة — مناسب لأغلب الأجهزة.','A balance of looks and speed — right for most devices.'),high:LG('كل الحركات والتأثيرات — للأجهزة القوية.','All animations and effects — for powerful devices.')};
+ 
+ const t=tierNow(),D={lite:LG('بدون حركات ثقيلة — الأنسب للأجهزة الضعيفة وتوفير البطارية.','No heavy animations — best for low-end devices and battery life.'),bal:LG('توازن بين الشكل والسرعة — مناسب لأغلب الأجهزة.','A balance of looks and speed — right for most devices.'),high:LG('كل الحركات والتأثيرات + التوهّج الملوّن المتحرك في الخلفية — للأجهزة القوية.','All animations and effects, plus the animated colorful background glow — for powerful devices.')};
  $('pfNote').textContent=(PF.perf==='auto'?LG('تلقائي: اخترنا لجهازك مستوى «','Auto: we picked “')+TNAME(t)+LG('». ','” for your device. '):'')+D[t];
  $('bkSt').textContent=bkText();
  isPersisted().then(v=>{$('psSt').textContent=v===true?LG('✅ التخزين محمي من المسح التلقائي','✅ Storage is protected from automatic clearing'):(v===false?LG('ℹ️ ممكن المتصفح يمسح البيانات لو مساحة الجهاز قلّت — فعّل الحماية أو احتفظ بنسخة احتياطية','ℹ️ The browser may clear data if the device runs low on space — enable protection or keep a backup'):'')})}
-$('t-orbs').onclick=()=>{PF.orbs=!PF.orbs;saveP();applyP();paintP()};
-$('t-flame').onclick=()=>{PF.flame=!PF.flame;saveP();applyP();paintP()};
 $('stg').onclick=()=>{paintP();$('sm').classList.add('on')};
 $('smx').onclick=()=>$('sm').classList.remove('on');
 $('sm').onclick=e=>{if(e.target===$('sm'))$('sm').classList.remove('on')};
