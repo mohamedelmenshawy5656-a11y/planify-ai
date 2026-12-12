@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0618">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="خططلي">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
 <script>(function(){var l=null;try{l=localStorage.getItem('khatetli-lang')}catch(e){}if(l!=='ar'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'en';l=/^ar/i.test(n)?'ar':'en'}window.__LANG=l;var h=document.documentElement;h.lang=l;h.dir=l==='en'?'ltr':'rtl';if(l==='en'){h.classList.add('i18n-wait');setTimeout(function(){h.classList.remove('i18n-wait')},1500)}})()</script>
 <script>(function(){var r=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem('khatetli-settings')||'{}')||{}}catch(e){}
 function auto(){try{var n=navigator,c=n.hardwareConcurrency||4,m=n.deviceMemory,sd=n.connection&&n.connection.saveData;if(matchMedia('(prefers-reduced-motion: reduce)').matches||sd||(m&&m<=2)||c<=2)return'lite';if((m&&m<=4)||c<=4)return'bal';if(c>=6&&(!m||m>=6))return'high'}catch(e){}return'bal'}
@@ -424,6 +431,10 @@ html[dir=ltr] .tg[aria-checked="true"]::after{transform:translateX(20px)}
 main{padding-bottom:24px!important}
 @media print{.ft{display:none!important}}
 @media(max-width:420px){.hero{padding:16px 14px}.hero-f{display:none}}
+.dg{margin-top:8px}
+.dg .bar{margin-top:6px}
+.tn{font-size:12px;color:var(--mu);margin-top:3px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.enote{width:100%;min-height:64px;resize:vertical;border:1.5px solid var(--bd);background:var(--in);color:var(--tx);border-radius:12px;padding:10px;font:600 14px Cairo,sans-serif}
 @media print{.orbs,#embers,#confetti,.hero{display:none!important}}
 @media print{header,.btn,.ib,.chip,.tm,.ov,.flame,.fm{display:none!important}body{background:#fff;color:#000}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -483,6 +494,7 @@ main{padding-bottom:24px!important}
       <div class="tmr" id="ls"></div>
       <div class="bar"><i id="bf"></i></div>
       <div class="tmr" id="pt"></div>
+      <div class="dg" id="dg" hidden><div class="tmr" id="dgl"></div><div class="bar"><i id="dgb"></i></div></div>
     </section>
 
     <section class="card tm">
@@ -537,6 +549,17 @@ main{padding-bottom:24px!important}
     <div class="tgr"><div><b>أصوات الإنجاز والمؤقت 🔔</b></div><button class="ib" id="snd" aria-label="الصوت" title="الصوت">🔊</button></div>
   </section>
 
+  <section class="sg"><h3>📲 تثبيت كتطبيق</h3>
+    <p class="note" id="pwaNote" style="margin:0 0 8px"></p>
+    <button class="btn" id="pwaBtn" type="button" hidden>📲 تثبيت التطبيق</button>
+  </section>
+
+  <section class="sg"><h3>🎯 الهدف والتنبيهات</h3>
+    <p class="tmr" style="margin-top:0">هدف المذاكرة اليومي</p><div class="row" id="o-goal"></div>
+    <p class="tmr">تنبيه عند انتهاء الجلسة</p><div class="row" id="o-ntf"></div>
+    <p class="note" id="ntNote"></p>
+  </section>
+
   <section class="sg"><h3>💾 حفظ تقدمك</h3>
     <p class="note" style="margin:0 0 8px">تقدمك بيتحفظ تلقائياً على جهازك. لو مسحت بيانات المتصفح أو حذفته، التقدم بيضيع — عشان كده احتفظ بنسخة احتياطية تقدر ترجّعها في أي وقت وعلى أي جهاز.</p>
     <p class="tmr" id="bkSt" style="margin:0 0 4px"></p>
@@ -564,6 +587,7 @@ main{padding-bottom:24px!important}
 <div><label for="eTime">الموعد</label><input id="eTime" type="time"></div>
 <div><label for="eDur">المدة (د)</label><input id="eDur" type="number" min="5" max="600" inputmode="numeric"></div>
 </div>
+<div style="margin-top:12px"><label for="eNote">📝 ملاحظة (اختياري)</label><textarea id="eNote" class="enote" rows="2" maxlength="300" placeholder="مثلاً: وقفت عند صفحة 45"></textarea></div>
 <p class="tmr" style="margin:12px 0 6px">تغيير سريع للموعد:</p>
 <div class="row" id="qk"></div>
 <label class="row" style="margin-top:14px;cursor:pointer" id="shl"><input type="checkbox" id="eShift" style="width:20px;height:20px"> حرّك باقي مهام اليوم معاه</label>
@@ -628,6 +652,8 @@ const SX=[],AX=[];
  let n;while(n=w.nextNode())SX.push([n,n.nodeValue]);
  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>['placeholder','aria-label','title'].forEach(a=>{if(el.hasAttribute(a))AX.push([el,a,el.getAttribute(a)])}))})();
 const EN={
+'📲 تثبيت كتطبيق':'📲 Install as an app','📲 تثبيت التطبيق':'📲 Install the app',
+'🎯 الهدف والتنبيهات':'🎯 Goals & alerts','هدف المذاكرة اليومي':'Daily study goal','تنبيه عند انتهاء الجلسة':'Alert when a session ends','📝 ملاحظة (اختياري)':'📝 Note (optional)','مثلاً: وقفت عند صفحة 45':'e.g. stopped at page 45',
 'خططلي':'Khatetli','🔥 يلا نولّع المذاكرة':'🔥 Let’s light up your studying','تخطي':'Skip','ذاكر بحماس،':'Study with fire,','وخلّي كل جلسة تولّع':'and make every session blaze',
 '⚙️ إعداد الخطة':'⚙️ Plan setup','اكتب موادك ووقتك، وظبط البومودورو براحتك':'Enter your subjects and time, and tune the Pomodoro your way',
 '📚 المواد أو المحاضرات أو الفصول (افصل بينهم بفاصلة)':'📚 Subjects, lectures or chapters (separate with commas)',
@@ -722,7 +748,7 @@ $('gen').onclick=generate;
 
 function refreshHdr(){const n=streak();const e=$('skN');if(e)e.textContent=n;const b=$('sk');if(b)b.classList.toggle('dim',n===0)}
 
-function renderAll(){refreshHdr();if(!plan)return;renderExams();
+function renderAll(){refreshHdr();if(!plan)return;renderGoal();renderExams();
  const T0=plan.tasks,sum=a=>a.reduce((x,t)=>x+t.d,0);
  $('s1').textContent=new Set(T0.map(t=>t.sub)).size;$('s2').textContent=T0.length;$('s3').textContent=(sum(T0)/60).toFixed(1);
  const done=T0.filter(t=>t.done),mins=sum(done);let li=0;LV.forEach((l,i)=>{if(mins>=l[0])li=i});
@@ -752,9 +778,9 @@ function renderAll(){refreshHdr();if(!plan)return;renderExams();
  ts.forEach((t,i)=>{const nx=ts[i+1],bad=nx&&nx.s<t.s+t.d;
   const col=subColor(t.sub);
   const el=document.createElement('div');el.className='task'+(t.done?' done':'')+(bad?' bad':'')+(t.id===justDone?' pop':'');
-  el.innerHTML=`<label class="cb"><input type="checkbox" ${t.done?'checked':''} aria-label="${LG('إتمام','Complete')} ${esc(t.sub)}"><span class="cb-mark"></span></label><div class="inf"><div class="nm"><span class="dot" style="background:${col}"></span><span>${esc(t.sub)}</span></div><div class="tmr">🕐 ${fmt(t.s)} — ${fmt(t.s+t.d)} · ${t.d} ${LG('د','min')}${bad?LG(' · ⚠️ تعارض',' · ⚠️ Conflict'):''}</div></div><button class="ib" title="${LG('تأجيل لبكرة','Move to tomorrow')}" aria-label="${LG('تأجيل لبكرة','Move to tomorrow')}">⏭</button><button class="ib" title="${LG('تعديل','Edit')}" aria-label="${LG('تعديل','Edit')}">✏️</button>`;
+  el.innerHTML=`<label class="cb"><input type="checkbox" ${t.done?'checked':''} aria-label="${LG('إتمام','Complete')} ${esc(t.sub)}"><span class="cb-mark"></span></label><div class="inf"><div class="nm"><span class="dot" style="background:${col}"></span><span>${esc(t.sub)}</span></div><div class="tmr">🕐 ${fmt(t.s)} — ${fmt(t.s+t.d)} · ${t.d} ${LG('د','min')}${bad?LG(' · ⚠️ تعارض',' · ⚠️ Conflict'):''}</div>${t.note?`<div class="tn">📝 ${esc(t.note)}</div>`:''}</div><button class="ib" title="${LG('تأجيل لبكرة','Move to tomorrow')}" aria-label="${LG('تأجيل لبكرة','Move to tomorrow')}">⏭</button><button class="ib" title="${LG('تعديل','Edit')}" aria-label="${LG('تعديل','Edit')}">✏️</button>`;
   const[cb,nxt,ed]=el.querySelectorAll('input,button');
-  cb.onchange=()=>{t.done=cb.checked;if(cb.checked){t.at=Date.now();justDone=t.id;hit(t,1);sfx('done');{const r=cb.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,34)}toast(LG(`+${t.d} دقيقة مذاكرة 🔥`,`+${t.d} study min 🔥`))}else{hit(t,-1);delete t.at}save();renderAll();checkAch();bkNudge()};
+  cb.onchange=()=>{t.done=cb.checked;if(cb.checked){t.at=Date.now();justDone=t.id;hit(t,1);sfx('done');{const r=cb.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,34)}toast(LG(`+${t.d} دقيقة مذاكرة 🔥`,`+${t.d} study min 🔥`))}else{hit(t,-1);delete t.at}save();renderAll();checkAch();bkNudge();checkGoal()};
   nxt.onclick=()=>{if(t.day>=plan.days-1){toast(LG('ده آخر يوم في الخطة','That’s the last day of the plan'));return}t.day+=1;save();renderAll();toast(LG('اتأجلت ليوم '+(t.day+1)+' ⏭','Moved to day '+(t.day+1)+' ⏭'))};
   ed.onclick=()=>openMod(t);list.appendChild(el);
   if(nx&&!bad&&nx.s-(t.s+t.d)>0){const g=document.createElement('div');g.className='gap';g.textContent=LG(`☕ استراحة ${nx.s-(t.s+t.d)} د`,`☕ ${nx.s-(t.s+t.d)} min break`);list.appendChild(g)}})}
@@ -765,7 +791,7 @@ function openMod(t){edit=t;const isNew=!t;
  $('ms').textContent=isNew?LG('أضف مهمة كبيرة بمدة طويلة، أو عدة مهام صغيرة','Add one long task or several short ones'):LG('غيّر الموعد أو المدة أو اليوم بسهولة','Change the time, duration or day easily');
  const ts=plan.tasks.filter(x=>x.day===cur),last=ts.reduce((m,x)=>Math.max(m,x.s+x.d),tm(cfg.start)-cfg.sbrk);
  const o=isNew?{sub:'',day:cur,s:last+(ts.length?cfg.sbrk:0),d:cfg.study}:t;
- fillDays(o.day);$('eSub').value=o.sub;$('eTime').value=hhmm(o.s);$('eDur').value=o.d;$('eShift').checked=false;
+ fillDays(o.day);$('eSub').value=o.sub;$('eTime').value=hhmm(o.s);$('eDur').value=o.d;$('eShift').checked=false;$('eNote').value=o.note||'';
  ['eDel','eSplit','shl'].forEach(i=>$(i).hidden=isNew);
  $('mod').classList.add('on');setTimeout(()=>$('eSub').focus(),50)}
 const Q=[['−30',-30],['−15',-15],['+15',15],['+30',30],['+1 س',60]];
@@ -782,13 +808,13 @@ $('eSave').onclick=()=>{
  let day=$('eDay').value;if(day==='new'){plan.days++;day=plan.days-1}else day=+day;
  if(edit){const delta=s-edit.s,same=day===edit.day;
   if($('eShift').checked&&same)plan.tasks.forEach(x=>{if(x!==edit&&x.day===day&&x.s>=edit.s)x.s+=delta});
-  Object.assign(edit,{sub,day,s,d})}
- else plan.tasks.push({id:plan.nid++,sub,day,s,d,done:false});
+  Object.assign(edit,{sub,day,s,d,note:$('eNote').value.trim().slice(0,300)})}
+ else plan.tasks.push({id:plan.nid++,sub,day,s,d,done:false,note:$('eNote').value.trim().slice(0,300)});
  cur=day;$('mod').classList.remove('on');save();renderAll();toast(LG('تم الحفظ ✅','Saved ✅'))};
 $('eDel').onclick=()=>{$('mod').classList.remove('on');ask(LG('تحذف المهمة دي؟','Delete this task?'),()=>{plan.tasks=plan.tasks.filter(x=>x!==edit);save();renderAll()})};
 $('eSplit').onclick=()=>{const t=edit,c=cfg.study;if(t.d<=c){toast(LG(`المهمة أصغر من جلسة ${c} د`,`The task is shorter than a ${c}-min session`));return}
  const parts=Math.ceil(t.d/c);let s=t.s,left=t.d;plan.tasks=plan.tasks.filter(x=>x!==t);
- for(let j=0;j<parts;j++){const d=Math.min(c,left);plan.tasks.push({id:plan.nid++,day:t.day,sub:t.sub,s,d,done:false});left-=d;s+=d+cfg.sbrk}
+ for(let j=0;j<parts;j++){const d=Math.min(c,left);plan.tasks.push({id:plan.nid++,day:t.day,sub:t.sub,s,d,done:false,note:t.note||''});left-=d;s+=d+cfg.sbrk}
  $('mod').classList.remove('on');save();renderAll();toast(LG(`اتقسمت لـ ${parts} جلسات ✂️`,`Split into ${parts} sessions ✂️`))};
 
 let T={mode:'study',left:0,total:1,end:0,run:false,n:0,iv:null};
@@ -797,7 +823,7 @@ const tdraw=()=>{
   $('tmt').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');
   $('tmm').textContent=T.mode==='study'?LG('📖 مذاكرة','📖 Study'):LG('☕ استراحة','☕ Break');
   $('tmb').textContent=T.run?LG('⏸ إيقاف','⏸ Pause'):LG('▶ ابدأ','▶ Start');
-  document.title=T.run?$('tmt').textContent+' — '+LG('خططلي','Khatetli'):LG('خططلي — نظّم مذاكرتك بذكاء','Khatetli — Study smarter, with fire');
+  if(!window.__ttl)document.title=T.run?$('tmt').textContent+' — '+LG('خططلي','Khatetli'):LG('خططلي — نظّم مذاكرتك بذكاء','Khatetli — Study smarter, with fire');
   const fg=$('trfg');
   if(fg){
     const total=T.total||1;
@@ -813,6 +839,7 @@ function resetTimer(){clearInterval(T.iv);T.run=false;T.n=0;setMode('study')}
 function tick(){T.left=Math.round((T.end-Date.now())/1000);if(T.left<=0)next(true);else tdraw()}
 function next(auto){clearInterval(T.iv);if(T.mode==='study'){T.n++;setMode('break');toast(LG('خلصت جلسة! خد استراحة ☕','Session done! Take a break ☕'))}else{setMode('study');toast(LG('يلا نرجع للمذاكرة 🔥','Back to studying 🔥'))}
  if(auto)sfx('timer');if(auto&&navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
+ if(auto)alertEnd();
  if(auto&&T.left>0){T.end=Date.now()+T.left*1000;T.iv=setInterval(tick,500);T.run=true;tdraw()}else{T.run=false;tdraw()}}
 $('tmb').onclick=()=>{if(T.run){clearInterval(T.iv);T.run=false}else{T.end=Date.now()+T.left*1000;T.iv=setInterval(tick,500);T.run=true}tdraw()};
 $('tmr').onclick=resetTimer;$('tmk').onclick=()=>next(false);
@@ -1171,7 +1198,7 @@ document.addEventListener('keydown',e=>{if(!fOn)return;
  resetTimer();refreshHdr();renderRows()})();
 
 /* ============ الإعدادات والأداء والنسخ الاحتياطي ============ */
-const SKEY='khatetli-settings',PDEF={accent:'orange',fx:'none',fxLvl:1,orbs:false,sv:2,perf:'auto',cap:'',lastBk:0,nudged:0};
+const SKEY='khatetli-settings',PDEF={accent:'orange',fx:'none',fxLvl:1,orbs:false,sv:2,perf:'auto',cap:'',lastBk:0,nudged:0,goal:0,ntf:false,goalDay:''};
 let PF=Object.assign({},PDEF);
 try{const r=localStorage.getItem(SKEY);if(r)Object.assign(PF,JSON.parse(r))}catch(e){}
 const saveP=()=>{try{localStorage.setItem(SKEY,JSON.stringify(PF))}catch(e){}};
@@ -1236,6 +1263,44 @@ const GRP=[
  {id:'o-fx',items:()=>[['none',LG('🚫 بدون','🚫 None')],['embers',LG('🔥 شرر','🔥 Embers')],['stars',LG('✨ نجوم','✨ Stars')],['snow',LG('❄️ ثلج','❄️ Snow')],['fireflies',LG('🌿 يراعات','🌿 Fireflies')]],get:()=>PF.fx,set:v=>{PF.fx=v;saveP();fxStart()}},
  {id:'o-fxl',items:()=>[['1',LG('خفيف','Light')],['2',LG('متوسط','Medium')]],get:()=>String(PF.fxLvl),set:v=>{PF.fxLvl=+v;saveP();fxStart()}},
  {id:'o-perf',items:()=>[['auto',LG('🤖 تلقائي','🤖 Auto')],['lite',LG('🍃 خفيف','🍃 Light')],['bal',LG('⚖️ متوازن','⚖️ Balanced')],['high',LG('🚀 عالي','🚀 High')]],get:()=>PF.perf,set:v=>{PF.perf=v;PF.cap='';saveP();applyP()}}];
+/* ---- الهدف اليومي + تنبيه نهاية الجلسة ---- */
+function todayMin(){const h=hist[dkey(Date.now())];return h&&h.m?h.m:0}
+function renderGoal(){try{const g=+PF.goal||0,el=$('dg');if(!el)return;if(!plan||!g){el.hidden=true;return}
+ const m=todayMin(),p=Math.min(100,Math.round(m/g*100));el.hidden=false;
+ $('dgl').textContent=LG(`🎯 هدف اليوم: ${m} / ${g} دقيقة (${p}%)`,`🎯 Today’s goal: ${m} / ${g} min (${p}%)`)+(m>=g?' ✅':'');
+ $('dgb').style.width=p+'%'}catch(e){}}
+function checkGoal(){try{const g=+PF.goal||0;if(!g)return;const k=dkey(Date.now());
+ if(todayMin()>=g&&PF.goalDay!==k){PF.goalDay=k;saveP();toast(LG('🎯 حققت هدف النهارده! أسطورة 🔥','🎯 Daily goal reached! Legend 🔥'));sfx('ach');confetti(innerWidth/2,innerHeight*.3,90,1.2)}}catch(e){}}
+function flashTitle(msg){window.__ttl=true;let on=false;const base=LG('خططلي — نظّم مذاكرتك بذكاء','Khatetli — Study smarter, with fire');
+ const iv=setInterval(()=>{on=!on;document.title=on?msg:base;if(!document.hidden&&document.hasFocus()){clearInterval(iv);window.__ttl=false;document.title=base;tdraw()}},1000);document.title=msg}
+function alertEnd(){try{if(!PF.ntf)return;if(!(document.hidden||!document.hasFocus()))return;
+ const msg=T.mode==='break'?LG('✅ خلصت جلسة المذاكرة — خد استراحة','✅ Study session done — take a break'):LG('⏰ الراحة خلصت — يلا نرجع نذاكر','⏰ Break is over — back to studying');
+ if('Notification' in window&&Notification.permission==='granted')showNtf(LG('خططلي','Khatetli'),msg);
+ flashTitle(msg)}catch(e){}}
+async function showNtf(title,body){
+ try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,{body,tag:'khatetli-timer',renotify:true,icon:'icons/icon-192.png',badge:'icons/favicon-32.png',vibrate:[200,100,200],dir:LANG==='en'?'ltr':'rtl',lang:LANG,data:{url:location.href}});return true}}}catch(e){}
+ try{const n=new Notification(title,{body,tag:'khatetli-timer'});n.onclick=()=>{window.focus();n.close()};return true}catch(e){}
+ return false}
+async function setNtf(on){PF.ntf=!!on;saveP();if(on&&'Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}}
+function ntText(){if(!PF.ntf)return LG('مغلق — هتسمع صوت التنبيه جوه الصفحة بس.','Off — you’ll only hear the in-page sound.');
+ if(!('Notification' in window))return LG('جهازك مش بيدعم إشعارات المتصفح — هيومّض عنوان التبويب وهتسمع صوت.','Your device doesn’t support browser notifications — the tab title will flash and you’ll hear a sound.');
+ if(Notification.permission==='granted'){const sw=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);return sw?LG('✅ هيوصلك إشعار لما الجلسة تخلص طالما التطبيق أو الصفحة مفتوحة (حتى في الخلفية). لو قفلته خالص مش هيوصل. لو فضل في الخلفية فترة طويلة ممكن يتأخر لحد دقيقة.','✅ You’ll get a notification when a session ends as long as the app or page is open (even in the background). If you close it completely, it won’t arrive. After a long time in the background it can be up to a minute late.'):LG('✅ هيوصلك إشعار لما الجلسة تخلص والتبويب في الخلفية. على الموبايل ممكن يشتغل عنوان التبويب والصوت بس، لحد ما تنشر الموقع على استضافة https.','✅ You’ll get a notification when a session ends while the tab is in the background. On phones it may only flash the tab title and play a sound until the site is hosted on https.')}
+ if(Notification.permission==='denied')return LG('⚠️ الإشعارات محجوبة من إعدادات المتصفح — اسمح بيها من إعدادات الموقع.','⚠️ Notifications are blocked — allow them in your browser’s site settings.');
+ return LG('اسمح بالإشعارات لما المتصفح يسألك.','Allow notifications when the browser asks.')}
+GRP.push({id:'o-goal',items:()=>[['0',LG('🚫 بدون','🚫 Off')],['60',LG('ساعة','1 h')],['120',LG('ساعتين','2 h')],['180',LG('3 ساعات','3 h')],['240',LG('4 ساعات','4 h')]],get:()=>String(PF.goal||0),set:v=>{PF.goal=+v;saveP();renderGoal()}},
+ {id:'o-ntf',items:()=>[['0',LG('🔕 مغلق','🔕 Off')],['1',LG('🔔 مفعّل','🔔 On')]],get:()=>PF.ntf?'1':'0',set:v=>{setNtf(v==='1').then(paintP)}});
+/* ---- تثبيت كتطبيق + تسجيل الـ Service Worker ---- */
+let dfrPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dfrPrompt=e;paintPwa()});
+addEventListener('appinstalled',()=>{dfrPrompt=null;paintPwa()});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function paintPwa(){const n=$('pwaNote'),b=$('pwaBtn');if(!n)return;b.hidden=!dfrPrompt;
+ if(isStandalone())n.textContent=LG('✅ التطبيق متثبّت — بتستخدمه دلوقتي كتطبيق.','✅ Installed — you’re using the app right now.');
+ else if(dfrPrompt)n.textContent=LG('ثبّته على جهازك لفتح أسرع وشاشة كاملة وشغل من غير إنترنت.','Install it for a faster launch, full screen and offline use.');
+ else if(/iphone|ipad|ipod/i.test(navigator.userAgent))n.textContent=LG('على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».','On iPhone/iPad: tap Share, then “Add to Home Screen”.');
+ else n.textContent=LG('لو متصفحك بيدعم التثبيت هتلاقي «تثبيت التطبيق» في قائمة المتصفح (لما تفتح الموقع من رابط https).','If your browser supports it, you’ll find “Install app” in the browser menu (when the site is opened from an https link).')}
+$('pwaBtn').onclick=async()=>{if(!dfrPrompt)return;dfrPrompt.prompt();try{await dfrPrompt.userChoice}catch(e){}dfrPrompt=null;paintPwa()};
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 function buildChips(){GRP.forEach(g=>{const el=$(g.id);el.innerHTML='';g.items().forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.innerHTML=l;b.onclick=()=>{g.set(k);paintP()};el.appendChild(b)})})}
 function bkText(){return PF.lastBk?LG('🗓️ آخر نسخة احتياطية: ','🗓️ Last backup: ')+new Date(PF.lastBk).toLocaleDateString(LANG==='en'?'en-US':'ar-EG',{day:'numeric',month:'long',year:'numeric'}):LG('⚠️ لم تحفظ نسخة احتياطية بعد','⚠️ No backup saved yet')}
 async function isPersisted(){try{if(navigator.storage&&navigator.storage.persisted)return await navigator.storage.persisted()}catch(e){}return null}
@@ -1246,7 +1311,7 @@ function paintP(){
  
  const t=tierNow(),D={lite:LG('بدون حركات ثقيلة — الأنسب للأجهزة الضعيفة وتوفير البطارية.','No heavy animations — best for low-end devices and battery life.'),bal:LG('توازن بين الشكل والسرعة — مناسب لأغلب الأجهزة.','A balance of looks and speed — right for most devices.'),high:LG('كل الحركات والتأثيرات + التوهّج الملوّن المتحرك في الخلفية — للأجهزة القوية.','All animations and effects, plus the animated colorful background glow — for powerful devices.')};
  $('pfNote').textContent=(PF.perf==='auto'?LG('تلقائي: اخترنا لجهازك مستوى «','Auto: we picked “')+TNAME(t)+LG('». ','” for your device. '):'')+D[t];
- $('bkSt').textContent=bkText();
+ $('bkSt').textContent=bkText();$('ntNote').textContent=ntText();paintPwa();
  isPersisted().then(v=>{$('psSt').textContent=v===true?LG('✅ التخزين محمي من المسح التلقائي','✅ Storage is protected from automatic clearing'):(v===false?LG('ℹ️ ممكن المتصفح يمسح البيانات لو مساحة الجهاز قلّت — فعّل الحماية أو احتفظ بنسخة احتياطية','ℹ️ The browser may clear data if the device runs low on space — enable protection or keep a backup'):'')})}
 $('stg').onclick=()=>{paintP();$('sm').classList.add('on')};
 $('smx').onclick=()=>$('sm').classList.remove('on');
