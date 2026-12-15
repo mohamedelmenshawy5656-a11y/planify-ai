@@ -38,6 +38,18 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
+      - name: Patch Android theme (لون شريط الحالة)
+        run: |
+          python3 - <<'PY'
+          import re
+          p='android/app/src/main/res/values/styles.xml'
+          s=open(p,encoding='utf-8').read()
+          add='        <item name="android:statusBarColor">#0a0618</item>\n        <item name="android:navigationBarColor">#0a0618</item>\n'
+          s=re.sub(r'(<style name="AppTheme\.NoActionBar"[^>]*>)',lambda m:m.group(1)+'\n'+add.rstrip('\n'),s,count=1)
+          open(p,'w',encoding='utf-8').write(s)
+          print(s)
+          PY
+
       - name: Generate app icons and splash
         run: npx capacitor-assets generate --android
 
