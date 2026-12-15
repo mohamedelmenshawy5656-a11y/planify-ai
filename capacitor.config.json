@@ -1,0 +1,7 @@
+{
+  "appId": "com.khatetli.app",
+  "appName": "خططلي",
+  "webDir": "www",
+  "backgroundColor": "#0a0618",
+  "server": { "androidScheme": "https" }
+}
