@@ -1,0 +1,72 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:        # زر "Run workflow" اليدوي
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare web files (يدعم الرفع داخل فولدرات أو بدون فولدرات)
+        run: |
+          mkdir -p www/icons assets
+          cp index.html manifest.webmanifest sw.js www/
+          [ -f rank-config.js ] && cp rank-config.js www/ || echo 'window.RANK_CONFIG={url:"",key:""};' > www/rank-config.js
+          for f in icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png favicon-32.png; do
+            if [ -f "icons/$f" ]; then cp "icons/$f" www/icons/; elif [ -f "$f" ]; then cp "$f" www/icons/; fi
+          done
+          for f in icon-only.png icon-foreground.png icon-background.png splash.png splash-dark.png; do
+            if [ ! -f "assets/$f" ] && [ -f "$f" ]; then cp "$f" "assets/$f"; fi
+          done
+          ls -R www assets
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Patch Android theme (لون شريط الحالة)
+        run: |
+          python3 - <<'PY'
+          import re
+          p='android/app/src/main/res/values/styles.xml'
+          s=open(p,encoding='utf-8').read()
+          add='        <item name="android:statusBarColor">#0a0618</item>\n        <item name="android:navigationBarColor">#0a0618</item>\n'
+          s=re.sub(r'(<style name="AppTheme\.NoActionBar"[^>]*>)',lambda m:m.group(1)+'\n'+add.rstrip('\n'),s,count=1)
+          open(p,'w',encoding='utf-8').write(s)
+          print(s)
+          PY
+
+      - name: Generate app icons and splash
+        run: npx capacitor-assets generate --android
+
+      - name: Sync web files into the app
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: khatetli-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
