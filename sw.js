@@ -3,10 +3,10 @@
    - الصفحة: الشبكة أولاً (عشان التحديثات توصل) مع بديل من الكاش لو النت ضعيف أو مقطوع
    - الخطوط وChart.js: من الكاش مع تحديث بالخلفية
    لإجبار كل المستخدمين على تحديث الكاش: غيّر رقم VERSION */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CORE = 'khatetli-core-' + VERSION;
 const EXT = 'khatetli-ext-' + VERSION;
-const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
+const PRECACHE = ['./', './index.html', './manifest.webmanifest', './rank-config.js', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -53,6 +53,11 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (req.mode === 'navigate') { e.respondWith(navigate(req)); return; }
+  if (url.origin === location.origin && /\/rank-config\.js$/.test(url.pathname)) {
+    // ملف إعدادات السيرفر: الشبكة أولاً عشان أي تعديل يوصل فوراً
+    e.respondWith(fetch(req).then(res => { if (res && res.ok) { const c = res.clone(); caches.open(CORE).then(x => x.put(req, c)); } return res; }).catch(() => caches.match(req)));
+    return;
+  }
   if (url.origin === location.origin) {
     e.respondWith(
       caches.match(req).then(hit => hit || fetch(req).then(res => {
