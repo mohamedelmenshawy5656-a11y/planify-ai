@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +28,7 @@ jobs:
         run: |
           mkdir -p www/icons assets
           cp index.html manifest.webmanifest sw.js www/
+          [ -f rank-config.js ] && cp rank-config.js www/ || echo 'window.RANK_CONFIG={url:"",key:""};' > www/rank-config.js
           for f in icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png favicon-32.png; do
             if [ -f "icons/$f" ]; then cp "icons/$f" www/icons/; elif [ -f "$f" ]; then cp "$f" www/icons/; fi
           done
