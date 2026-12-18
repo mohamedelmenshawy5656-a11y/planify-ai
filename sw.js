@@ -3,7 +3,7 @@
    - الصفحة: الشبكة أولاً (عشان التحديثات توصل) مع بديل من الكاش لو النت ضعيف أو مقطوع
    - الخطوط وChart.js: من الكاش مع تحديث بالخلفية
    لإجبار كل المستخدمين على تحديث الكاش: غيّر رقم VERSION */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CORE = 'khatetli-core-' + VERSION;
 const EXT = 'khatetli-ext-' + VERSION;
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './rank-config.js', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
